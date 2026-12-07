@@ -130,11 +130,12 @@
       position: absolute;
       top: 675px;
       left: 645px;
-      width: 440px;
+      width: 360px;
       font-size: 27.77px;
       font-weight: 700;
       color: #1a1a1a;
       white-space: pre-wrap;
+      overflow-wrap: break-word;
       line-height: 1.4;
     }
 
@@ -323,7 +324,7 @@
               <!-- QR Code Canvas -->
               <img id="outQR" class="pos-qr" style="display: none;" />
 
-              <div id="outLink" class="pos-link">-</div>
+              <div id="outLink" class="pos-link">Scan QR disamping</div>
             </div>
           </div>
         </div>
@@ -381,7 +382,7 @@
     bindText('inPenempatan', 'outPenempatan', '-');
     bindText('inDeadline', 'outDeadline', '-');
     bindText('inPosisi', 'outPosisi', '-');
-    bindText('inLink', 'outLink', '-');
+    bindText('inLink', 'outLink', 'Scan QR disamping');
 
     // TEMA KERJA / MAGANG
     const inJenis = document.getElementById('inJenis');
@@ -529,7 +530,7 @@
       if (!inLink.value || inLink.dataset.autoFilled === 'true') {
         inLink.value = e.target.value;
         inLink.dataset.autoFilled = 'true';
-        document.getElementById('outLink').innerText = e.target.value || '-';
+        document.getElementById('outLink').innerText = e.target.value || 'Scan QR disamping';
       }
     });
 
